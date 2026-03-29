@@ -15,6 +15,10 @@ import ToastContainer, { showToast } from "./components/Toast";
 import { TerminalBusProvider } from "./hooks/useTerminalBus.jsx";
 import { COLORS, TYPOGRAPHY, SPACING, BORDERS } from "./tokens";
 import { readSettings } from "./utils/settings";
+import { applyTheme } from "./tokens";
+
+// Appliquer le thème sauvegardé au démarrage (avant le premier render)
+applyTheme(readSettings().theme || "dark");
 
 const VIEWS = [
   { id: "terminals", label: "Terminaux", shortcut: "1" },
@@ -174,7 +178,7 @@ export default function App() {
   const [waitingCount, setWaitingCount] = useState(0);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [themeKey, setThemeKey] = useState(0);
+  const [_themeKey, setThemeKey] = useState(0);
 
   const nameInputRef = useRef(null);
   const helpDialogRef = useRef(null);

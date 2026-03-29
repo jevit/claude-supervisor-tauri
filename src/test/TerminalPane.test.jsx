@@ -54,9 +54,12 @@ describe("isWaitingForInput — détection des patterns d'attente", () => {
     expect(isWaitingForInput("Proceed [yes/no]")).toBe(true);
   });
 
-  it("détecte un prompt '>' en fin de ligne", () => {
-    expect(isWaitingForInput("Enter command > ")).toBe(true);
+  it("détecte un prompt '>' seul en début de ligne", () => {
+    expect(isWaitingForInput("> ")).toBe(true);
     expect(isWaitingForInput(">")).toBe(true);
+    // Ne doit PAS matcher les chemins Windows ou HTML
+    expect(isWaitingForInput("C:\\Users>")).toBe(false);
+    expect(isWaitingForInput("Enter command > ")).toBe(false);
   });
 
   it("détecte 'press enter' insensible à la casse", () => {
