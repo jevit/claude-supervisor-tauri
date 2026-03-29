@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Rust format check
+        run: cd src-tauri && cargo fmt --check
+      - name: Rust clippy
+        run: cd src-tauri && cargo clippy -- -D warnings
+      - name: Frontend tests
+        run: npm test
+      - name: Rust tests
+        run: cd src-tauri && cargo test
+      - name: Build Tauri
+        run: npm run tauri -- build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers
+          path: |
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
